@@ -1,10 +1,10 @@
-vim.cmd([[
-augroup rnumber
-    au!
-    au WinLeave,FocusLost * setlocal norelativenumber
-    au WinEnter,FocusGained * setlocal relativenumber
-augroup END
-]])
+--vim.cmd([[
+--augroup rnumber
+    --au!
+    --au WinLeave,FocusLost * setlocal norelativenumber
+    --au WinEnter,FocusGained * setlocal relativenumber
+--augroup END
+--]])
 
 -- Colors for 120-chars-per-line column
 vim.cmd([[

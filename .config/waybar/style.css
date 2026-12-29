@@ -5,9 +5,10 @@
 @define-color fg0 #eeffff;
 @define-color yellow #ffcb6b;
 @define-color blue #33ccff;
+@define-color red #f07178;
 
 * {
-  font-family: JetBrainsMono Nerd Font Propo;
+  font-family: CaskaydiaCove Nerd Font Propo;
   font-size: 14px;
   font-weight: 500;
   min-height: 0;
@@ -29,6 +30,7 @@ window#waybar {
   border-width: 2px;
   border-style: solid;
   border-radius: 18px;
+  min-width: 40px;    /* Ensures minimum width */
 }
 
 #workspaces {
@@ -127,6 +129,23 @@ window#waybar.empty #window {
 #pulseaudio {
   margin-left: 8px;
 }
+
+#custom-claude {
+  background-color: @bg1;
+  border-color: @blue;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 18px;
+  padding: 0px 14px;
+  margin: 8px 4px 0px 4px;
+  color: @fg0;
+}
+
+#custom-claude.alert {
+  border-color: @red;
+  color: @red;
+}
+
 
 #custom-clock,
 #clock {

@@ -5,7 +5,7 @@ fi
 HISTFILE=~/.histfile
 HISTSIZE=1000
 SAVEHIST=1000
-setopt appendhistory nomatch notify shwordsplit
+setopt completealiases appendhistory nomatch notify shwordsplit
 unsetopt autocd beep extendedglob incappendhistory equals
 bindkey -v
 
@@ -44,7 +44,7 @@ bindkey '^f' forward-word
 
 # User configuration
 
-export PATH="/usr/lib/ccache:/usr/local/bin:/usr/bin:/bin:/sbin:/usr/local/sbin:/usr/sbin:/home/jschwarz/.cargo/bin:/home/jschwarz/.local/bin:/usr/local/go/bin:/home/jschwarz/go/bin:$HOME/.local/bin/hlctl:$PATH"
+export PATH="/usr/lib/ccache:/usr/local/bin:/usr/bin:/bin:/sbin:/usr/local/sbin:/usr/sbin:/home/jschwarz/.cargo/bin:/home/jschwarz/.local/bin:/usr/local/go/bin:/home/jschwarz/go/bin:$HOME/.local/bin/hlctl:$HOME/node_modules/.bin:$PATH"
 
 # You may need to manually set your language environment
 export LANG=en_US.UTF-8
@@ -59,13 +59,17 @@ export GREP_COLOR="mt=1;31"
 if [ `uname` = "Darwin" ]; then
     export TERM=xterm-256color
 fi
+if [[ -n "$GHOSTTY_RESOURCES_DIR" ]]; then
+  export TERM_PROGRAM=ghostty
+fi
+
 
 alias grep='grep --color=auto'
 
 # Add --nogroup to simulate find | grep
 alias fa='ag -U'
 alias fp='ag --python --ignore-dir tests'
-alias fpg='ag --go --ignore "*_test*" --ignore "*mock*"'
+alias fpg='ag --go --ignore "*_test*" --ignore "*mock*" --ignore "*pb*" --ignore "*ent*"'
 alias fpa='ag --python'
 alias fc='ag --cc'
 alias fcc='ag --cpp'
@@ -126,5 +130,22 @@ export GO111MODULE=on
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-alias zafran=/home/john/zafran-app/local_env.sh
+setopt completealiases
+fpath+=/home/john/.zsh/completions
+autoload -Uz compinit && compinit
+
+# Created by `pipx` on 2025-05-18 05:33:12
+export PATH="$PATH:/home/john/.local/bin"
+export GEMINI_API_KEY=$(cat ~/.gemini.key)
+
 export GOPRIVATE="zf.rn/*"
+export ZAFRAN_AI_PATH="/home/john/repos/zafran-ai"
+alias zafran=/home/john/zafran-app/local_env.sh
+
+alias kube_stage="aws eks update-kubeconfig --region us-east-2 --name stage-zafran-k8s --profile test"
+alias kube_prod="aws eks update-kubeconfig --region us-east-2 --name zafran-prod-k8s"
+alias kube_prod_eu2="aws eks update-kubeconfig --region eu-central-2 --name prod-euc2-zafran-k8s"
+alias kube_prod_use2="aws eks update-kubeconfig --name prod-use2-2-zafran-k8s --region us-east-2 --profile use2-2"
+alias gw="git worktree"
+
+export JIRA_API_TOKEN=""

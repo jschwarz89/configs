@@ -1,0 +1,18 @@
+#!/bin/bash
+
+direction=$1
+
+if [ "$direction" == "left" ]; then
+    key="h"
+    direction="l"
+else
+    key="l"
+    direction="r"
+fi
+
+activewindow=$(hyprctl activewindow -j | jq -r '.class')
+if [ "$activewindow" == "com.mitchellh.ghostty" ]; then
+    wtype -d 10 -M "ctrl" "$key" -d 10 -m "ctrl"
+else
+    hyprctl dispatch movefocus "$direction"
+fi

@@ -14,6 +14,7 @@ vim.opt.background = "dark"
 
 --vim.cmd([[colorscheme carbonfox]])
 
+vim.opt.laststatus = 2
 vim.opt.exrc = true
 vim.opt.secure = true
 

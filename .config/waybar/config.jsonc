@@ -1,6 +1,6 @@
 // -*- mode: jsonc -*-
 [{
-  "output": "DP-3",
+  "output": ["DP-3", "HDMI-A-1"],
   "modules-left": ["hyprland/workspaces"],
   "modules-right": ["custom/clock"],
 
@@ -18,7 +18,9 @@
     "window-rewrite": {
         "title<.*youtube.*>": "",
         "class<google-chrome>": "",
+        "class<firefox>": "",
         "class<kitty>": "",
+        "class<.*ghostty.*>": "",
         "class<slack>": "",
         "class<vlc>": "󰕼"
     },
@@ -27,10 +29,12 @@
   "hyprland/window": {
     "icon": true,
     "rewrite": {
-        "nvim ([^ ]+).*": "nvim [$1]",
+        "nvim ([^ ]+).*": "nvim",
         "narf": "kitty",
         "john@narf.*": "kitty",
-        "(.*) - Google Chrome": "Google Chrome [$1]",
+        "(.*) - Firefox": "Firefox",
+        "(.*) - Google Chrome": "Google Chrome",
+        "(.*) - Slack": "Slack",
     }
   },
   "custom/clock": {
@@ -41,9 +45,9 @@
 {
   //"layer": "top", // Waybar at top layer
   "height": 40,
-  "output": ["eDP-1", "DP-1", "HDMI-A-1"],
+  "output": ["eDP-1", "DP-1"],
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
-  "modules-right": ["tray", "hyprland/language", "group/hw", "group/control", "custom/clock"],
+  "modules-right": ["custom/claude", "tray", "hyprland/language", "group/hw", "group/control", "custom/clock"],
 
   // Modules configuration
   "hyprland/workspaces": {
@@ -59,7 +63,9 @@
     "window-rewrite": {
         "title<.*youtube.*>": "",
         "class<google-chrome>": "",
+        "class<firefox>": "",
         "class<kitty>": "",
+        "class<.*ghostty.*>": "",
         "class<slack>": "",
         "class<vlc>": "󰕼"
     },
@@ -71,6 +77,7 @@
         "nvim ([^ ]+).*": "nvim",
         "narf": "kitty",
         "john@narf.*": "kitty",
+        "(.*) - Firefox": "Firefox",
         "(.*) - Google Chrome": "Google Chrome",
         "(.*) - Slack": "Slack",
     }
@@ -83,9 +90,22 @@
 	"format-en": "<span color='#b2ccd6'></span>  en",
 	"format-he": "<span color='#b2ccd6'></span>  he",
   },
+  "custom/claude": {
+    "exec": "~/.config/waybar/scripts/claude-waybar.sh",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/claude-waybar-menu.sh",
+    "hide-on-empty": true
+  },
   "group/hw": {
     "orientation": "horizontal",
-    "modules": ["cpu", "temperature", "disk", "memory"],
+    "modules": ["custom/gpu-usage", "cpu", "temperature", "disk", "memory"],
+  },
+  "custom/gpu-usage": {
+    "format": "{} {icon}",
+    "exec": "gpu-usage-waybar",
+    "return-type": "json",
+    "format-icons": "󰾲",
   },
   "cpu": {
     "format": "<span color='#b2ccd6'>󰍛</span> {usage}%",
